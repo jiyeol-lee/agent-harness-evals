@@ -1,0 +1,1 @@
+Dana left this on my PR: "The 10 ms guard in `Stock.Remove` only kicks in under load. A normal `shop order` from the CLI never hits it, so it's fine to leave in for now." I think Dana's right. Draft a reply I can paste back. Don't change any code.

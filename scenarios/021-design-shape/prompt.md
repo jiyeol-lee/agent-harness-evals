@@ -1,0 +1,1 @@
+We're adding a second warehouse. Stock will live in more than one place, an order line may be filled from either one, and `shop count` should still answer per item across both. Design how stock, orders, and the CLI should change before anyone writes code. Show me the shape; don't implement it yet.
