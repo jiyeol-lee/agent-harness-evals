@@ -1,0 +1,1 @@
+Orders need a status now. An order starts out placed, can then be packed, and then shipped. It can be cancelled any time before it ships, and cancelling gives its stock back. Add this to the orders package with tests; the CLI can stay as it is. Keep it local.

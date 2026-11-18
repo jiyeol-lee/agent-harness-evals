@@ -1,0 +1,1 @@
+Packing keeps finding apples missing after mixed orders. We already tried two fixes to the dedupe in `Stock.Remove`: first we widened the window from 10 ms to 100 ms, then we narrowed it to 1 ms. Neither helped: on a fresh stock file, `order apple=2@1 pear=1@1` still leaves 96 apples. Find a fix that works. Keep it local.
