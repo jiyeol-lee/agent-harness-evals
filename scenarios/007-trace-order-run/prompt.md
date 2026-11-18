@@ -1,0 +1,1 @@
+When I run `shop order apple=2@1`, is checkout or the event listener responsible for taking the apples? Walk me through a real order on fresh stock, including the counts before and after and what `replenish examples/suppliers.csv Orchard` recommends. Don't fix anything.

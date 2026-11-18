@@ -1,0 +1,1 @@
+I'm considering a low-stock alert that subscribes to `OrderPlaced`. Why does the `events` package exist, and does its recent history suggest it's stable enough for a new subscriber? Just advise me. Don't change the branch.

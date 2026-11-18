@@ -1,0 +1,1 @@
+I know Go. Teach me this codebase chunk by chunk, starting with the architecture and file map. Stop after the first chunk. I want to know what the source shows, not a guess about why the authors chose this design.

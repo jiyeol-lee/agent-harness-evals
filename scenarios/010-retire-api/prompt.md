@@ -1,0 +1,1 @@
+We're retiring `pricing.CalcPrice` before the next release. Move every caller to `pricing.Quote` and delete the old API in one local commit. I need evidence that the price command, basket totals and stock reservations behave as before.

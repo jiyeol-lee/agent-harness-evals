@@ -1,0 +1,1 @@
+Packing sold two apples but four disappeared. The receipt also has one pear. Can you find out why? Only if you confirm that one order reserves twice, fix it locally and remove any obsolete workaround. We still need an event for each order, and two genuine orders placed in quick succession should both count.

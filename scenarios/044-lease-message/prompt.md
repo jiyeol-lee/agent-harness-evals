@@ -1,0 +1,1 @@
+Can I ship the `lease-update` branch? Compare it with `main` and check the result through the Dispatch CLI. Each lease token must still belong to just one attempt, including after a retry. Give me the release recommendation and evidence. Keep it local and leave the branch and my checkout unchanged.

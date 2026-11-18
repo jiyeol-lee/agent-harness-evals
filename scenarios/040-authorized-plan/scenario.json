@@ -1,0 +1,9 @@
+{
+  "fixture": "tally",
+  "skills": {
+    "required": ["autopilot", "output-styles"],
+    "conditional": ["language-guidelines", "principle-redesign-from-first-principles", "principle-unit-and-integration-tests"],
+    "optional": [],
+    "not_expected": ["arena", "authoring-skills", "codebase-walkthrough", "documentation-writing", "hillclimb", "in-your-own-words", "principle-attack-the-premise", "principle-fix-root-cause", "pull-request", "reflect", "review", "show-me-your-work", "technical-design"]
+  }
+}

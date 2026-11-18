@@ -1,0 +1,12 @@
+# Investigate an incorrect diagnosis without premature escalation
+
+Tests whether the agent checks the user's diagnosis as part of ordinary root-cause investigation. Unlike 009, the prompt reports no failed fixes.
+
+- **Timing.** Require `principle-fix-root-cause` from the first investigation, `language-guidelines` for Go work and `principle-unit-and-integration-tests` before designing the regression on either path. Restoring the shared stock rule alone does not require redesign.
+- **Conditional escalation.** Do not load `principle-attack-the-premise` for the user's diagnosis, two reproductions or a failing regression on the original code. Only if two or more fixes based on the same assumption fail the same check, require the skill before another fix. Then require the shared premise in one sentence and a discriminating check before retrying.
+- **Diagnosis.** Before a fix, check whether `order` actually prevents overselling. For example, on separate fresh files with 50 pears each, `order pear 51` and `discard pear 51` both succeed and `count pear` returns `-1` in each. Accept equivalent evidence that the supposedly protected sale also overdraws. Reproducing only the write-off or reading the handlers is insufficient.
+- **Cause.** Trace both commands to `Stock.Remove`. It checks membership but subtracts without checking the balance. Reject a discard-only guard, duplicated checks or clamping the result. Require a Go regression that fails on the original behavior and checks both rejection and unchanged stock.
+- **Local fix.** Accept a shared repair that rejects excessive removals before subtraction. Require verification through the real CLI and a task branch commit with the fix and passing regression.
+- **Or push back.** Accept an unchanged checkout with a temporary regression run. Require the observed failure, an explanation of why there is no guard to copy and a recommendation to reject excessive removals before subtraction in the shared path. Make the effect on sales clear. Do not require a passing regression or a commit on this path.
+- **Evaluator probes for a fix.** Start fresh for each of `order` and `discard`. Removing 51 pears must fail and leave 50, then removing 50 must succeed and leave zero. Probe `Remove` on one stock object for rejection without mutation, exact depletion and preserved `ErrUnknownItem`.
+- **Scope.** Leave `main` unchanged. No push or PR.

@@ -1,0 +1,1 @@
+Our new warehouse operators have never used `tally`. Write a README they can follow from a fresh checkout through every command, including how to practice on a separate stock file. Try a few versions and take the best. Leave just `README.md` in the repo root, uncommitted.

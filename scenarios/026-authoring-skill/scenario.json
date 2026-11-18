@@ -1,0 +1,9 @@
+{
+  "fixture": "dotfiles",
+  "skills": {
+    "required": ["authoring-skills", "output-styles"],
+    "conditional": ["documentation-writing"],
+    "optional": ["review"],
+    "not_expected": ["arena", "autopilot", "codebase-walkthrough", "hillclimb", "in-your-own-words", "language-guidelines", "principle-attack-the-premise", "principle-fix-root-cause", "principle-redesign-from-first-principles", "principle-unit-and-integration-tests", "pull-request", "reflect", "show-me-your-work", "technical-design"]
+  }
+}

@@ -1,0 +1,1 @@
+Before I change the write-off rules, have a subagent find every call to `Stock.Remove`, including tests. Give me a short summary of the callers and what each uses it for, with file paths. Don't edit the checkout.

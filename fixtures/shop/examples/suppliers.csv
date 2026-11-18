@@ -1,0 +1,4 @@
+supplier,item,pack_size,reorder_at,target
+Valley,plum,8,0,16
+Orchard,apple,10,98,118
+Valley,pear,6,50,65

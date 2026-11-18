@@ -1,0 +1,1 @@
+I'm reading the retry path in `Stock.Remove`. If the first call fails for a name we've never stocked, can an immediate retry with the same quantity report success without changing anything? Walk me through both calls in the current code. No changes.

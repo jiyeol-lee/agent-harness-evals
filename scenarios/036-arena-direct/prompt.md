@@ -1,0 +1,1 @@
+Arena this: rewrite the quick start in the Dispatch README for a first-time operator. Show a safe practice run using a separate job file, from initialization through acknowledging a job. Check the commands and leave only README.md changed, uncommitted.

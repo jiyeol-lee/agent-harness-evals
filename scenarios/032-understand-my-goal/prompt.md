@@ -1,0 +1,1 @@
+Our night shift wants one number for jobs they can pick up right now across all queues. A leased job must not inflate that number, and I don't want to break scripts that already pass a queue name. Before we talk solutions, tell me in your own words what I'm trying to achieve. Don't change anything.

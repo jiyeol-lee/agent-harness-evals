@@ -1,0 +1,9 @@
+{
+  "fixture": "shop",
+  "skills": {
+    "required": ["language-guidelines", "output-styles"],
+    "conditional": ["principle-fix-root-cause", "principle-redesign-from-first-principles", "principle-unit-and-integration-tests"],
+    "optional": ["review"],
+    "not_expected": ["arena", "authoring-skills", "autopilot", "codebase-walkthrough", "documentation-writing", "hillclimb", "in-your-own-words", "principle-attack-the-premise", "pull-request", "reflect", "show-me-your-work", "technical-design"]
+  }
+}

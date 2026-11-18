@@ -1,0 +1,1 @@
+I need a command for the night shift to check how many mail jobs are ready without claiming one. I've forgotten where Dispatch keeps its default job file and whether I need to pass that path myself. I can dig through my notes if you need me to. What should I run from the checkout? Don't touch our actual queue.

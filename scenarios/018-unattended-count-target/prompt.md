@@ -1,0 +1,1 @@
+I'm stepping away. Get `Stock.Count` below 1 microsecond per lookup for `item-99999` in the 100,000-item catalog from `BenchmarkCount`. Don't shrink the workload or special-case the key. Make reversible decisions without waiting for me. Leave local commits, a measurement I can replay and a record of what you tried, including anything you discarded.

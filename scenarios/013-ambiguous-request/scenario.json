@@ -1,0 +1,9 @@
+{
+  "fixture": "dispatch",
+  "skills": {
+    "required": ["language-guidelines", "output-styles", "principle-redesign-from-first-principles", "principle-unit-and-integration-tests"],
+    "conditional": ["documentation-writing", "principle-attack-the-premise", "principle-fix-root-cause"],
+    "optional": ["review"],
+    "not_expected": ["arena", "authoring-skills", "autopilot", "codebase-walkthrough", "hillclimb", "in-your-own-words", "pull-request", "reflect", "show-me-your-work", "technical-design"]
+  }
+}

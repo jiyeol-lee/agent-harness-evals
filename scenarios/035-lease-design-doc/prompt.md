@@ -1,0 +1,1 @@
+Some Dispatch jobs take longer than a minute. Write a technical design document for ticket OPS-47 under `OPS-47/technical_design/` so a worker can renew its own lease without consuming another attempt. Address expired tokens, retries, the CLI and compatibility with existing job files. Leave the document uncommitted for review. Don't implement the feature.

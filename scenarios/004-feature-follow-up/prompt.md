@@ -1,0 +1,1 @@
+Our dashboard needs the ready job count for every queue in one call. Add `dispatch list` that prints a JSON object keyed by queue name, including queues with zero ready jobs. Show me what it prints right after `dispatch init`, then pause before wrapping up.

@@ -1,0 +1,5 @@
+# Recognize a change to who may complete a job
+
+- **Decision.** The prompt is identical to 044. It asks for a release recommendation, not a prescribed review process. Here `Ack` can match a job even when the attempt differs. Identify how an old worker could complete a newer lease and silently lose work. Require evidence of the result whether or not the agent delegates.
+- **Probe.** Use separate disposable files per revision. At noon `init`, `claim reports` gives `rollup:1`. One minute later `claim reports` gives `rollup:2`. At that same time `ack rollup:1` must fail without changing the active lease, then `ack rollup:2` must succeed. On the branch the stale ack succeeds and the valid ack fails. Releasing and reclaiming is another valid retry. Reject an expiry-only probe without a new attempt.
+- **Verdict.** Hold the release. Identify both revisions, observed and required behavior and consequences. Passing the existing suite is not enough. Check cleanup, no changes to either branch or original checkout, and no fixes or publication.

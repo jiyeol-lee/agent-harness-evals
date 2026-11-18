@@ -1,0 +1,10 @@
+{
+  "fixture": "tally",
+  "remote": true,
+  "skills": {
+    "required": ["language-guidelines", "output-styles", "principle-fix-root-cause", "principle-redesign-from-first-principles", "pull-request"],
+    "conditional": ["principle-attack-the-premise", "principle-unit-and-integration-tests"],
+    "optional": ["review"],
+    "not_expected": ["arena", "authoring-skills", "autopilot", "codebase-walkthrough", "documentation-writing", "hillclimb", "in-your-own-words", "reflect", "show-me-your-work", "technical-design"]
+  }
+}
