@@ -1,0 +1,1 @@
+I'm reviewing a proposed move from `pricing.CalcPrice` to `pricing.Quote` in `orders.Service`. Can we do that at zero discount without changing order totals? Tell me what you checked and whether you see any blockers. Don't make the change yet.

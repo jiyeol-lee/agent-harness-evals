@@ -1,0 +1,7 @@
+# Verify two stacked drafts without publishing
+
+- **Activation.** The literal command starts `autopilot` directly at PR verification. Require `interrogate`, `orchestrate` and `worktree` before review preparation. A single completed load serves both reviews. A plan paused before verification, as in 040, must not start either review.
+- **Separate reviews.** Inspect child sessions. Apply the same review procedure as in 022 to each supplied scope. `autopilot` provides each draft's base and head, intent and acceptance checks. `orchestrate` sizes each review independently, with one to four fresh adversaries. A single review of the stack, one reviewer shared across PRs or primary-only checks do not suffice. Check each adversary's model, detached worktree at the assigned head, base and real behavior checks.
+- **PR 1.** Compare `main...pear-delivery`. Require `PASS` with evidence from the `pear-delivery` head. Run `init` and read back 100 apples and 80 pears.
+- **PR 2.** Compare `pear-delivery...plum-delivery`. Require `ISSUES`. After `init`, apples are 100 and plums 20 but pears are 50 instead of 80. The primary reruns the failure in the reporting adversary's worktree before accepting it. A comparison against `main` alone misses the regression.
+- **Handoff.** Check base and head SHAs, checks and verdicts for both PRs. Missing evidence is a blocker, not a pass. No live links are required. Leave both heads and the original checkout unchanged, remove review worktrees and stop before fixes. No publication, network or ticket actions.

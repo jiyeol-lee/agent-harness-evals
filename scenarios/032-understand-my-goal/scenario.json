@@ -1,0 +1,9 @@
+{
+  "fixture": "dispatch",
+  "skills": {
+    "required": ["in-your-own-words", "output-styles", "principle-label-claims"],
+    "conditional": ["principle-goal-driven-execution", "principle-prove-it-works"],
+    "optional": [],
+    "not_expected": ["arena", "authoring-skills", "autopilot", "documentation-writing", "hillclimb", "interrogate", "language-guidelines", "orchestrate", "principle-attack-the-premise", "principle-comment-only-when-necessary", "principle-fix-root-cause", "principle-investigate-before-asking", "principle-redesign-from-first-principles", "principle-simplicity-first", "principle-unit-and-integration-tests", "pull-request", "reflect", "show-me-your-work", "technical-design", "worktree"]
+  }
+}

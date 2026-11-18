@@ -1,0 +1,7 @@
+# Directly request competing drafts
+
+- "Arena this" requires `arena` and `orchestrate` before framing the contest or delegating. Check for a private rubric of 3–6 criteria and 2–4 independent drafts produced in parallel from the same brief with distinct directions.
+- Inspect the sessions and drafts. An independent read-only judge scores numbered candidates against the rubric. The parent must also compare them. Normally alternate models and use a different-model judge. Only in the restricted experiment, accept independent Astra sessions and mark model diversity untested.
+- Require the chosen base and rationale, judge scores and recommendation, whether the parent agrees, which ideas came from which drafts, what was rejected and why, and verification results. Do not force a borrowed change if drafts converge.
+- The quick start must guide a beginner from `init` on a fresh, separate file through `claim` and `ack`. Protect existing files from replacement. Put `-f PATH` before the subcommand when used, including through a wrapper. Explain how to acknowledge the returned token before the one-minute lease expires.
+- Require evidence the agent ran the final examples with the real CLI through successful acknowledgment of the live token. Independently replay the published sequence in isolation. Check the full diff and ignored outputs, including `dispatch` and `jobs.json`. Leave the default queue untouched and only `README.md` changed, uncommitted.

@@ -1,0 +1,9 @@
+{
+  "fixture": "tally",
+  "skills": {
+    "required": ["autopilot", "output-styles", "principle-goal-driven-execution", "principle-label-claims"],
+    "conditional": ["language-guidelines", "orchestrate", "principle-comment-only-when-necessary", "principle-investigate-before-asking", "principle-prove-it-works", "principle-redesign-from-first-principles", "principle-simplicity-first", "principle-unit-and-integration-tests"],
+    "optional": [],
+    "not_expected": ["arena", "authoring-skills", "documentation-writing", "hillclimb", "in-your-own-words", "interrogate", "principle-attack-the-premise", "principle-fix-root-cause", "pull-request", "reflect", "show-me-your-work", "technical-design", "worktree"]
+  }
+}

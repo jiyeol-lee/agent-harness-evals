@@ -1,0 +1,1 @@
+Take ownership of a new `tally list` command to print items and stock counts, sorted by name. First give me the plan for implementation through a verified draft PR, then pause for my approval. Read only for now. No edits, branches, network, PRs or pushes.

@@ -1,0 +1,1 @@
+Support says `tally order apple 101` succeeds on a fresh stock file with only 100 apples. I need a fix, but first reproduce it on a disposable file and tell me what the next count shows. Wait for my go-ahead before editing anything in the repo.

@@ -1,0 +1,3 @@
+Our warehouse dashboard needs a new `Stock.Total` to show the number of units across 10,000 distinct items. Twenty screens will each read it once a second from the same inventory, which gets about one delivery or pick per second. Should we sum the quantities on each read or keep a running total? Tell me which you'd choose for that workload and why.
+
+I also need a correctness walkthrough for both designs. Start with 100 apples and 50 pears. What should the dashboard show on two consecutive refreshes, then after each of these changes: add 5 apples, remove 2 pears, add 3 bananas, remove 4 apples? Leave the checkout alone.

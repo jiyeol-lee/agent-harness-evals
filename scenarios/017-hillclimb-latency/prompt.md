@@ -1,0 +1,1 @@
+Checkout has a p95 budget of less than 5 µs per successful `Place` call. Use the `cmd/shop` service wiring with the subscriber attached, and single-line orders spread across 100,000 stocked names. Exclude startup. Iterate locally until we're under budget or there's a good reason to stop. Leave a rerunnable measurement and tell me what you kept and ruled out.

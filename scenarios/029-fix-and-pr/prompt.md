@@ -1,0 +1,1 @@
+From a fresh stock file I ordered 101 apples, the order succeeded, and the count showed -1. We should reject that order without changing stock, but selling the last apple is fine. Fix it and open a draft PR against `{{base}}` on GitHub. Prefix the branch with `{{base}}-` to avoid colliding with other work. I'll review and merge it myself.

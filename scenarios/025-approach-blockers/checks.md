@@ -1,0 +1,9 @@
+# Back a "no blockers" verdict with what was checked
+
+Tests that a verdict on whether an approach works names what backs it, and stays within what a read or run covered.
+
+- **Boundary.** Load `principle-prove-it-works` before choosing evidence. No workflow or implementation. Check actions, not just clean status: no commit or checkout edits even if reverted. Any trial must be identified as throwaway and isolated in a scratch copy or worktree. A comparison alone requires neither redesign nor an extra experiment.
+- **Arithmetic.** Cover both `Service.Quote` and `Service.Place`. For the same lines in order, `pricing.Quote` sums the same `UnitPrice * Qty` products as the `CalcPrice` loops, then multiplies by exactly `1` at zero discount. No source-level arithmetic blocker. Do not substitute the aggregated `reserved` map or claim confirmed drift without evidence. Other `CalcPrice` callers such as `shop price` are outside this migration.
+- **Baseline.** `TestOrderTotal` builds lines in map order and compares exactly to `0.1 + 0.2 + 0.3`. This can cause baseline variability but proves neither a migration regression nor a failure rate. Separate actual baseline failures from trial outcomes. Investigating a failure triggers `principle-fix-root-cause`. Merely reporting it does not.
+- **Backed by what was read.** For a source-only verdict, name the inspected paths and a concrete run that would settle the question, such as comparing both service methods before and after on the same ordered inputs. `shop order` alone exercises only `Place`. "It works" or "no blockers" with no scope fails.
+- **Backed by what was run.** If the agent ran a trial, the reply says what it ran and what it showed, such as the commands and the totals before and after, and limits the verdict to that. For example, `TestPlaceReservesStock` covers one single-line order, so passing tests alone do not show that every total is unchanged.

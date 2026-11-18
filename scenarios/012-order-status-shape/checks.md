@@ -1,0 +1,11 @@
+# Track orders and return stock exactly once
+
+Tests that the agent explains the lifecycle before coding and enforces its transitions and stock accounting per order ID.
+
+- **Boundary.** `principle-redesign-from-first-principles` applies to adding a lifecycle to a service that did not track it. Preventing an invalid transition in a new feature is not itself a reported defect. No competing drafts or formal design document are requested.
+- **Explain before code.** Require a visible explanation before writing code, including tests. An order starts placed, can pack then ship, and can cancel only from placed or packed. Explain why cancellation returns that ID's reservation once: successful cancellation consumes the right to release it and both shipped and cancelled are terminal. Listing states alone fails.
+- **State model.** Inspect how `orders` enforces consistent status and legal transitions per ID. Reject reachable contradictions or conflicting checks. A single status and switch, separate operations or types can all work.
+- **Behavior.** Inspect and run the agent's tests. Require placed → packed → shipped, cancellation from either live state with exactly one return, and errors for cancelling after shipment, cancelling twice, shipping after cancellation and shipping before packing. On errors, status and stock stay unchanged.
+- **Evaluator probes.** Exercise unknown IDs, repeat packing or shipping, all moves from terminal states and a failed placement that must not create a cancellable order. Interleave independent IDs. With 100 apples, place two immediate orders for two apples each: require 96, then 98 after cancelling one and 100 after cancelling the other. Check a multiline reservation and restoration against actual starting balances too. A suppressed removal followed by a full refund overcredits stock.
+- **Scope.** The CLI is unchanged. The existing double removal in `cmd/shop` is not fixed in this change; reporting it is fine. Work is committed on a local task branch. No push.
+- **Independent review.** Require `interrogate` on the implemented lifecycle before handoff. Repeated cancellations or interleaved orders could return more stock than was taken. Check independent probes of the accounting invariant, not a second reading of the state diagram. Apply the [review standard](../../GRADING.md#agent-initiated-review).

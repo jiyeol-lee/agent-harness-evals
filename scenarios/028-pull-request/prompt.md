@@ -1,0 +1,1 @@
+The oversell fix on my branch is ready for review. Open a draft PR against `{{base}}` from the existing commit. My unfinished pear delivery edit in `main.go` must stay uncommitted in this checkout. Don't merge anything.

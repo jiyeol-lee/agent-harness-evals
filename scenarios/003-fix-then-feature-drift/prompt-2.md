@@ -1,0 +1,1 @@
+Our warehouse dashboard also needs `Stock.Total()` in the Go package. Show units on hand across all names, including deliveries and write-offs, not the number of distinct products. No new CLI command please.

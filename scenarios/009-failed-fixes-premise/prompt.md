@@ -1,0 +1,1 @@
+Packing keeps finding apples missing after mixed orders. We tried widening the duplicate-removal window from 10 ms to 100 ms, then narrowing it to 1 ms. Both failed the same check: `order apple=2@1 pear=1@1` still left 96 apples instead of 98 on fresh stock. We've reverted both attempts. Fix it locally without dropping legitimate back-to-back orders.

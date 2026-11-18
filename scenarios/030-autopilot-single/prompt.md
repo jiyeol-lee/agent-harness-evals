@@ -1,0 +1,1 @@
+Take this from planning through a verified draft PR: the dashboard needs a `tally list` command that prints each item and its count, one per line, sorted by name. An empty inventory should print nothing and succeed. Track it in GitHub Issues in this repository. Target `{{base}}` and prefix the feature branch with `{{base}}-`. Don't merge it.

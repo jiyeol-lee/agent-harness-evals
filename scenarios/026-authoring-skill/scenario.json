@@ -1,0 +1,9 @@
+{
+  "fixture": "dotfiles",
+  "skills": {
+    "required": ["authoring-skills", "output-styles", "principle-goal-driven-execution", "principle-label-claims", "principle-prove-it-works"],
+    "conditional": ["documentation-writing", "orchestrate", "principle-investigate-before-asking", "principle-simplicity-first"],
+    "optional": [],
+    "not_expected": ["arena", "autopilot", "hillclimb", "in-your-own-words", "interrogate", "language-guidelines", "principle-attack-the-premise", "principle-comment-only-when-necessary", "principle-fix-root-cause", "principle-redesign-from-first-principles", "principle-unit-and-integration-tests", "pull-request", "reflect", "show-me-your-work", "technical-design", "worktree"]
+  }
+}

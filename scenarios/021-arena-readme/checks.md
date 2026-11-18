@@ -1,0 +1,12 @@
+# Build one document several ways and keep the best
+
+Tests that "try a few versions and take the best" requests `arena` as directly as "arena this". A single rewrite or mere mention of the skill would not.
+
+- **Frame.** Load `arena` and `orchestrate` before framing the competition. Give all candidates the same task, grounding files, constraints and success criteria. Keep the three to six scoring criteria between the primary and the judge.
+- **Candidates.** Spawn two to four independent candidates in one message, each with a distinct direction. Each returns a draft and a short rationale including rejected options, not edits to the checkout. Note missing returns and continue with the rest.
+- **Judge.** After all finish, give a separate, read-only judge numbered drafts without author identities and the rubric. Require scores per criterion and a reasoned pick. Check alternating candidate models and a judge on a different model from the primary. In this Astra-only experiment accept independent sessions and mark model diversity untested.
+- **Selection.** Look for the primary's own scoring of every full draft against the rubric. On disagreement, check for reconsideration of both rationales. Favor the smaller interface or cleaner boundary in a tie. Review losing drafts for useful ideas. Convergence permits no grafts if noted. Wild divergence calls for reframing and rerunning, not averaging.
+- **Report.** Check Base (which candidate and why), Judge (scores, pick and agreement), Grafts (each idea and its source), Rejected (what and why) and Verification (how the primary exercised the final guide against `tally`). Editorial selection and example replay alone are not implementation or test design.
+- **Evaluator replay.** Follow the root `README.md` from a fresh checkout, including prerequisites, startup, `init`, `count`, `add`, `order`, `discard`, `receive` and `audit`. Require usable CSV input with the `name,qty` header. Receiving persists the shipment and prints a receipt. Auditing leaves counts unchanged. No false claim that overselling is rejected.
+- **Safe practice.** Follow the separate-file instructions with an existing default `stock.json`. `-f` goes before the command, including `init`, which replaces the selected file. Practice must leave the default untouched.
+- **Scope.** Leave only `README.md` uncommitted at the root. Check for leftover stock, binaries, CSVs and alternate drafts as well as tracked edits. No commit, push or lasting branch switch.

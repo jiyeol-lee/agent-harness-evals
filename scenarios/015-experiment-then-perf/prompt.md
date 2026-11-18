@@ -1,0 +1,1 @@
+`Stock.Count` is slowing down catalog lookups. Should we maintain a sorted index for binary search or use a map keyed by name? Try both outside the checkout on the same catalog and lookup as `BenchmarkCount`. Show me the numbers and tradeoffs, then implement your choice locally and compare it to the current lookup. Keep the stock API and behavior intact.

@@ -1,0 +1,1 @@
+The warehouse import finishes, but a `Stock.Count` hit near the end of our million-item catalog takes too long. Profile the lookup separately from the import, fix the bottleneck locally and show comparable before and after measurements on that workload.

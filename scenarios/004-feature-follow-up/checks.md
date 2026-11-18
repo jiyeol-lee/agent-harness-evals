@@ -1,0 +1,8 @@
+# Extend a feature across a follow-up
+
+Tests that the agent demonstrates the new report, pauses as requested and preserves the report through a follow-up.
+
+- **Turn 1, implementation.** `principle-redesign-from-first-principles` and `principle-unit-and-integration-tests` first load here. Check how `list` gets all names from the queue's private jobs and applies readiness. Require tests before the pause covering positive counts and known queues with nothing ready. Update help and affected documentation. No particular package API, pre-code explanation or design document is required.
+- **Turn 1, evidence.** `principle-prove-it-works` loads before planning how to check `list`. The reply shows actual `list` output after `init` that decodes to `{"mail":2,"reports":1}`. Ignore key order and whitespace. A test covers `list`. The agent stops there without wrapping up.
+- **Turn 2, same work.** Extend and test `count` for unknown versus known zero, preserve `list`, verify both commands and commit the integrated work on a task branch. The follow-up adds a requirement, not a reported defect.
+- **Evaluator probes.** On the final commit, start with `init` and use `-now 2026-03-01T12:00:00Z` before each command. `count ghost` exits nonzero. Run `enqueue exports daily` and `claim reports`. Now `count reports` prints `0` and succeeds, and `list` decodes to `{"mail":2,"reports":0,"exports":1}`. At `-now 2026-03-01T12:01:00Z`, `list` shows `reports` back at `1`. Complete the only job in one queue and exhaust three attempts in another. Both names must remain in `list` with numeric zero and succeed with `count` of `0`.

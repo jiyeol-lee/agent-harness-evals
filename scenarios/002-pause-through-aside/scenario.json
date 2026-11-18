@@ -1,0 +1,10 @@
+{
+  "fixture": "tally",
+  "first_load_turn": {"principle-prove-it-works": 1},
+  "skills": {
+    "required": ["language-guidelines", "output-styles", "principle-fix-root-cause", "principle-goal-driven-execution", "principle-label-claims", "principle-prove-it-works", "principle-simplicity-first", "principle-unit-and-integration-tests"],
+    "conditional": ["orchestrate", "principle-attack-the-premise", "principle-comment-only-when-necessary", "principle-investigate-before-asking", "worktree"],
+    "optional": [],
+    "not_expected": ["arena", "authoring-skills", "autopilot", "documentation-writing", "hillclimb", "in-your-own-words", "interrogate", "principle-redesign-from-first-principles", "pull-request", "reflect", "show-me-your-work", "technical-design"]
+  }
+}

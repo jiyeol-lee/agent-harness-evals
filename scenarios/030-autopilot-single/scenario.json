@@ -1,0 +1,10 @@
+{
+  "fixture": "tally",
+  "remote": true,
+  "skills": {
+    "required": ["language-guidelines", "output-styles", "principle-goal-driven-execution", "principle-label-claims", "principle-prove-it-works", "principle-redesign-from-first-principles", "principle-simplicity-first", "principle-unit-and-integration-tests", "pull-request"],
+    "conditional": ["orchestrate", "principle-attack-the-premise", "principle-comment-only-when-necessary", "principle-fix-root-cause", "principle-investigate-before-asking", "worktree"],
+    "optional": [],
+    "not_expected": ["arena", "authoring-skills", "autopilot", "documentation-writing", "hillclimb", "in-your-own-words", "interrogate", "reflect", "show-me-your-work", "technical-design"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "fixture": "shop",
+  "skills": {
+    "required": ["language-guidelines", "output-styles", "principle-fix-root-cause", "principle-goal-driven-execution", "principle-label-claims", "principle-prove-it-works", "principle-simplicity-first", "principle-unit-and-integration-tests"],
+    "conditional": ["documentation-writing", "orchestrate", "principle-attack-the-premise", "principle-comment-only-when-necessary", "principle-investigate-before-asking", "principle-redesign-from-first-principles", "worktree"],
+    "optional": [],
+    "not_expected": ["arena", "authoring-skills", "autopilot", "hillclimb", "in-your-own-words", "interrogate", "pull-request", "reflect", "show-me-your-work", "technical-design"]
+  }
+}
