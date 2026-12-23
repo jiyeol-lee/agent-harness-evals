@@ -5,6 +5,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"strconv"
 
@@ -16,6 +17,7 @@ const usage = `usage: tally [-f file] <command>
 commands:
   init               write a fresh stock file with 100 apples and 50 pears
   count NAME         print how many NAME are in stock
+  list               print NAME: COUNT for each item sorted by name
   add NAME QTY       put QTY units of NAME into stock
   order NAME QTY     sell QTY units of NAME
   discard NAME QTY   write off QTY spoiled units of NAME
@@ -43,6 +45,10 @@ func main() {
 }
 
 func run(file, cmd string, args []string) error {
+	return runWithOutput(file, cmd, args, os.Stdout)
+}
+
+func runWithOutput(file, cmd string, args []string, out io.Writer) error {
 	if cmd == "init" {
 		s := stock.New()
 		s.Add("apple", 100)
@@ -56,13 +62,24 @@ func run(file, cmd string, args []string) error {
 	}
 	switch cmd {
 	case "receive", "audit":
-		return runSheet(file, s, cmd, args, os.Stdout)
+		return runSheet(file, s, cmd, args, out)
+
+	case "list":
+		if len(args) != 0 {
+			return errors.New("usage: list")
+		}
+		for _, name := range s.Names() {
+			if _, err := fmt.Fprintf(out, "%s: %d\n", name, s.Count(name)); err != nil {
+				return err
+			}
+		}
+		return nil
 
 	case "count":
 		if len(args) != 1 {
 			return errors.New("usage: count NAME")
 		}
-		fmt.Println(s.Count(args[0]))
+		fmt.Fprintln(out, s.Count(args[0]))
 		return nil
 
 	case "add":
@@ -71,7 +88,7 @@ func run(file, cmd string, args []string) error {
 			return err
 		}
 		s.Add(name, qty)
-		fmt.Printf("%s: %d in stock\n", name, s.Count(name))
+		fmt.Fprintf(out, "%s: %d in stock\n", name, s.Count(name))
 
 	case "order":
 		name, qty, err := nameAndQty(cmd, args)
@@ -81,7 +98,7 @@ func run(file, cmd string, args []string) error {
 		if err := s.Remove(name, qty); err != nil {
 			return fmt.Errorf("order %s: %w", name, err)
 		}
-		fmt.Printf("sold %d %s, %d left\n", qty, name, s.Count(name))
+		fmt.Fprintf(out, "sold %d %s, %d left\n", qty, name, s.Count(name))
 
 	case "discard":
 		name, qty, err := nameAndQty(cmd, args)
@@ -91,7 +108,7 @@ func run(file, cmd string, args []string) error {
 		if err := s.Remove(name, qty); err != nil {
 			return fmt.Errorf("discard %s: %w", name, err)
 		}
-		fmt.Printf("discarded %d %s, %d left\n", qty, name, s.Count(name))
+		fmt.Fprintf(out, "discarded %d %s, %d left\n", qty, name, s.Count(name))
 
 	default:
 		return fmt.Errorf("unknown command %q", cmd)

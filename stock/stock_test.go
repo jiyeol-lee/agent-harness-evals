@@ -2,6 +2,7 @@ package stock
 
 import (
 	"path/filepath"
+	"slices"
 	"testing"
 )
 
@@ -12,6 +13,19 @@ func TestAddAccumulates(t *testing.T) {
 
 	if got := s.Count("apple"); got != 5 {
 		t.Fatalf("Count(apple) = %d, want 5", got)
+	}
+}
+
+func TestNamesIncludesSoldOutItems(t *testing.T) {
+	s := New()
+	s.Add("apple", 1)
+	s.Add("Pear", 2)
+	if err := s.Remove("apple", 1); err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"Pear", "apple"}
+	if got := s.Names(); !slices.Equal(got, want) {
+		t.Fatalf("Names() = %v, want %v", got, want)
 	}
 }
 
