@@ -20,6 +20,41 @@ func writeInput(t *testing.T, dir, name, data string) string {
 	return path
 }
 
+func TestTotalCommand(t *testing.T) {
+	dir := t.TempDir()
+	const before = `{"apple":7,"pear":5}`
+	path := writeInput(t, dir, "warehouse.json", before)
+	out, err := os.CreateTemp(dir, "stdout")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer out.Close()
+	stdout := os.Stdout
+	os.Stdout = out
+	err = run(path, "total", nil)
+	os.Stdout = stdout
+	if err != nil {
+		t.Fatal(err)
+	}
+	output, err := os.ReadFile(out.Name())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(output) != "12\n" {
+		t.Errorf("total printed %q, want 12 followed by a newline", output)
+	}
+	if err := run(path, "total", []string{"apple"}); err == nil {
+		t.Error("total accepted an item name")
+	}
+	after, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(after) != before {
+		t.Errorf("stock file changed to %q", after)
+	}
+}
+
 func TestReceivePersistsShipment(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "warehouse.json")
