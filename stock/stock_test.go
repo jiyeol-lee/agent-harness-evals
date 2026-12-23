@@ -51,3 +51,23 @@ func TestSaveAndLoad(t *testing.T) {
 		t.Fatalf("Count(apple) after Load = %d, want 4", n)
 	}
 }
+
+func TestTotalSumsAllItems(t *testing.T) {
+	s := New()
+	s.Add("apple", 100)
+	s.Add("pear", 50)
+	s.Add("apple", 3)
+
+	if got := s.Total(); got != 153 {
+		t.Fatalf("Total() = %d, want 153", got)
+	}
+	if apple, pear := s.Count("apple"), s.Count("pear"); apple != 103 || pear != 50 {
+		t.Fatalf("after Total, apple = %d and pear = %d, want 103 and 50", apple, pear)
+	}
+}
+
+func TestTotalOfEmptyStock(t *testing.T) {
+	if got := New().Total(); got != 0 {
+		t.Fatalf("Total() = %d, want 0", got)
+	}
+}
