@@ -105,6 +105,44 @@ func TestReceiveReportsOutputFailureAfterSaving(t *testing.T) {
 	}
 }
 
+func TestTotalPrintsUnitsAcrossItems(t *testing.T) {
+	s := stock.New()
+	s.Add("apple", 100)
+	s.Add("pear", 50)
+	var output bytes.Buffer
+	if err := runTotal(s, nil, &output); err != nil {
+		t.Fatal(err)
+	}
+	if got := output.String(); got != "150\n" {
+		t.Fatalf("total printed %q, want %q", got, "150\n")
+	}
+}
+
+func TestTotalRejectsArguments(t *testing.T) {
+	var output bytes.Buffer
+	if err := runTotal(stock.New(), []string{"apple"}, &output); err == nil {
+		t.Error("accepted an argument")
+	}
+	if output.Len() != 0 {
+		t.Errorf("printed %q despite usage error", output.String())
+	}
+}
+
+func TestTotalLeavesStockFileUntouched(t *testing.T) {
+	const before = `{"apple":10,"pear":5}`
+	path := writeInput(t, t.TempDir(), "warehouse.json", before)
+	if err := run(path, "total", nil); err != nil {
+		t.Fatal(err)
+	}
+	after, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(after) != before {
+		t.Errorf("stock file changed to %q", after)
+	}
+}
+
 func TestReceiveRejectsNullStock(t *testing.T) {
 	dir := t.TempDir()
 	path := writeInput(t, dir, "warehouse.json", "null")
