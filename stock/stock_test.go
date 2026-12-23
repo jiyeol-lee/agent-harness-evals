@@ -27,6 +27,23 @@ func TestRemove(t *testing.T) {
 	}
 }
 
+func TestRemoveStockLimit(t *testing.T) {
+	s := New()
+	s.Add("apple", 100)
+	if err := s.Remove("apple", 101); err != ErrInsufficientStock {
+		t.Errorf("Remove(apple, 101) = %v, want ErrInsufficientStock", err)
+	}
+	if got := s.Count("apple"); got != 100 {
+		t.Fatalf("Count after rejected removal = %d, want 100", got)
+	}
+	if err := s.Remove("apple", 100); err != nil {
+		t.Fatal(err)
+	}
+	if got := s.Count("apple"); got != 0 {
+		t.Fatalf("Count after selling out = %d, want 0", got)
+	}
+}
+
 func TestRemoveUnknown(t *testing.T) {
 	s := New()
 
