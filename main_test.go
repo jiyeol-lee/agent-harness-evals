@@ -105,6 +105,66 @@ func TestReceiveReportsOutputFailureAfterSaving(t *testing.T) {
 	}
 }
 
+func TestList(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		stock string
+		args  []string
+		want  string
+		fails bool
+	}{
+		{
+			name:  "sorted by name with zero counts",
+			stock: `{"plum":0,"apple":12,"pear":5,"Zucchini":3}`,
+			want:  "Zucchini: 3\napple: 12\npear: 5\nplum: 0\n",
+		},
+		{name: "empty inventory", stock: `{}`},
+		{name: "extra argument", stock: `{"apple":12}`, args: []string{"apple"}, fails: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			path := writeInput(t, t.TempDir(), "warehouse.json", tc.stock)
+			output, err := os.Create(filepath.Join(t.TempDir(), "stdout"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer output.Close()
+			stdout := os.Stdout
+			os.Stdout = output
+			defer func() { os.Stdout = stdout }()
+
+			err = run(path, "list", tc.args)
+			if (err != nil) != tc.fails {
+				t.Fatalf("error = %v, want error: %v", err, tc.fails)
+			}
+			got, err := os.ReadFile(output.Name())
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(got) != tc.want {
+				t.Errorf("list = %q, want %q", got, tc.want)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(after) != tc.stock {
+				t.Errorf("stock file changed to %q", after)
+			}
+		})
+	}
+}
+
+func TestListReportsOutputFailure(t *testing.T) {
+	s := stock.New()
+	s.Add("apple", 3)
+	r, w := io.Pipe()
+	r.Close()
+	defer w.Close()
+	if err := runList(s, nil, w); !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("list error = %v, want closed pipe", err)
+	}
+}
+
 func TestReceiveRejectsNullStock(t *testing.T) {
 	dir := t.TempDir()
 	path := writeInput(t, dir, "warehouse.json", "null")

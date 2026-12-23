@@ -5,6 +5,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"strconv"
 
@@ -16,6 +17,7 @@ const usage = `usage: tally [-f file] <command>
 commands:
   init               write a fresh stock file with 100 apples and 50 pears
   count NAME         print how many NAME are in stock
+  list               print every item and its count, sorted by name
   add NAME QTY       put QTY units of NAME into stock
   order NAME QTY     sell QTY units of NAME
   discard NAME QTY   write off QTY spoiled units of NAME
@@ -58,6 +60,9 @@ func run(file, cmd string, args []string) error {
 	case "receive", "audit":
 		return runSheet(file, s, cmd, args, os.Stdout)
 
+	case "list":
+		return runList(s, args, os.Stdout)
+
 	case "count":
 		if len(args) != 1 {
 			return errors.New("usage: count NAME")
@@ -97,6 +102,18 @@ func run(file, cmd string, args []string) error {
 		return fmt.Errorf("unknown command %q", cmd)
 	}
 	return s.Save(file)
+}
+
+func runList(s *stock.Stock, args []string, out io.Writer) error {
+	if len(args) != 0 {
+		return errors.New("usage: list")
+	}
+	for _, name := range s.Names() {
+		if _, err := fmt.Fprintf(out, "%s: %d\n", name, s.Count(name)); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func nameAndQty(cmd string, args []string) (string, int, error) {
