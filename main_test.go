@@ -20,6 +20,47 @@ func writeInput(t *testing.T, dir, name, data string) string {
 	return path
 }
 
+func TestOrderBeyondStockLeavesFileUntouched(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "warehouse.json")
+	if err := run(path, "init", nil); err != nil {
+		t.Fatal(err)
+	}
+	before, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	err = run(path, "order", []string{"apple", "101"})
+	if !errors.Is(err, stock.ErrInsufficientStock) {
+		t.Fatalf("order apple 101 = %v, want ErrInsufficientStock", err)
+	}
+	after, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(after, before) {
+		t.Errorf("stock file changed from %q to %q", before, after)
+	}
+}
+
+func TestOrderSellsLastUnit(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "warehouse.json")
+	if err := run(path, "init", nil); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := run(path, "order", []string{"apple", "100"}); err != nil {
+		t.Fatal(err)
+	}
+	s, err := stock.Load(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := s.Count("apple"); got != 0 {
+		t.Fatalf("Count(apple) = %d, want 0", got)
+	}
+}
+
 func TestReceivePersistsShipment(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "warehouse.json")
