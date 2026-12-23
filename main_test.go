@@ -20,6 +20,31 @@ func writeInput(t *testing.T, dir, name, data string) string {
 	return path
 }
 
+func TestRejectRemovalBeyondStock(t *testing.T) {
+	for _, cmd := range []string{"order", "discard"} {
+		t.Run(cmd, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "warehouse.json")
+			if err := run(path, "init", nil); err != nil {
+				t.Fatal(err)
+			}
+			before, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := run(path, cmd, []string{"apple", "101"}); !errors.Is(err, stock.ErrInsufficientStock) {
+				t.Errorf("error = %v, want ErrInsufficientStock", err)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !bytes.Equal(after, before) {
+				t.Errorf("stock file changed to %q", after)
+			}
+		})
+	}
+}
+
 func TestReceivePersistsShipment(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "warehouse.json")
