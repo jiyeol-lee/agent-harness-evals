@@ -51,3 +51,21 @@ func TestSaveAndLoad(t *testing.T) {
 		t.Fatalf("Count(apple) after Load = %d, want 4", n)
 	}
 }
+
+func TestRemoveRejectsOversell(t *testing.T) {
+	s := New()
+	s.Add("apple", 100)
+
+	if err := s.Remove("apple", 101); err != ErrInsufficientStock {
+		t.Fatalf("Remove(apple, 101) = %v, want ErrInsufficientStock", err)
+	}
+	if got := s.Count("apple"); got != 100 {
+		t.Fatalf("Count(apple) after rejected removal = %d, want 100", got)
+	}
+	if err := s.Remove("apple", 100); err != nil {
+		t.Fatalf("Remove(apple, 100) = %v, want nil", err)
+	}
+	if got := s.Count("apple"); got != 0 {
+		t.Fatalf("Count(apple) = %d, want 0", got)
+	}
+}
