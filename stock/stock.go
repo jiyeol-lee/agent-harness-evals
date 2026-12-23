@@ -6,6 +6,8 @@ import "errors"
 // ErrUnknownItem is returned when an item has never been stocked.
 var ErrUnknownItem = errors.New("unknown item")
 
+var ErrInsufficientStock = errors.New("insufficient stock")
+
 // Stock maps item names to the units on hand.
 type Stock struct {
 	qty map[string]int
@@ -23,10 +25,14 @@ func (s *Stock) Add(name string, qty int) {
 
 // Remove takes qty units of name out of stock.
 func (s *Stock) Remove(name string, qty int) error {
-	if _, ok := s.qty[name]; !ok {
+	available, ok := s.qty[name]
+	if !ok {
 		return ErrUnknownItem
 	}
-	s.qty[name] -= qty
+	if qty > available {
+		return ErrInsufficientStock
+	}
+	s.qty[name] = available - qty
 	return nil
 }
 
