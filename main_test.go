@@ -73,6 +73,65 @@ func TestSheetLeavesStockFileUntouched(t *testing.T) {
 	}
 }
 
+func TestListPrintsItemsSortedByName(t *testing.T) {
+	s := stock.New()
+	s.Add("pear", 5)
+	s.Add("lime, green", 2)
+	s.Add("apple", 10)
+	s.Add("fig", 1)
+	if err := s.Remove("fig", 1); err != nil {
+		t.Fatal(err)
+	}
+	var output bytes.Buffer
+	if err := runList(s, nil, &output); err != nil {
+		t.Fatal(err)
+	}
+	want := "apple,10\nfig,0\n\"lime, green\",2\npear,5\n"
+	if got := output.String(); got != want {
+		t.Fatalf("list = %q, want %q", got, want)
+	}
+}
+
+func TestListPrintsNothingForEmptyInventory(t *testing.T) {
+	var output bytes.Buffer
+	if err := runList(stock.New(), nil, &output); err != nil {
+		t.Fatal(err)
+	}
+	if output.Len() != 0 {
+		t.Errorf("list of empty inventory printed %q", output.String())
+	}
+}
+
+func TestListRejectsArguments(t *testing.T) {
+	s := stock.New()
+	s.Add("apple", 1)
+	var output bytes.Buffer
+	if err := runList(s, []string{"apple"}, &output); err == nil {
+		t.Error("accepted an argument")
+	}
+	if output.Len() != 0 {
+		t.Errorf("printed %q despite usage error", output.String())
+	}
+}
+
+func TestListLeavesStockFileUntouched(t *testing.T) {
+	for _, before := range []string{`{}`, `{"pear":5,"apple":10}`} {
+		t.Run(before, func(t *testing.T) {
+			path := writeInput(t, t.TempDir(), "warehouse.json", before)
+			if err := run(path, "list", nil); err != nil {
+				t.Fatal(err)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(after) != before {
+				t.Errorf("stock file changed to %q", after)
+			}
+		})
+	}
+}
+
 func TestReceiveNoReceiptOnSaveFailure(t *testing.T) {
 	dir := t.TempDir()
 	input := writeInput(t, dir, "items.csv", "name,qty\napple,3\n")
