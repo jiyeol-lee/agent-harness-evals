@@ -20,6 +20,58 @@ func writeInput(t *testing.T, dir, name, data string) string {
 	return path
 }
 
+func captureStdout(t *testing.T) func() string {
+	t.Helper()
+	f, err := os.Create(filepath.Join(t.TempDir(), "stdout"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	original := os.Stdout
+	os.Stdout = f
+	t.Cleanup(func() {
+		os.Stdout = original
+		f.Close()
+	})
+	return func() string {
+		t.Helper()
+		data, err := os.ReadFile(f.Name())
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(data)
+	}
+}
+
+func TestTotalPrintsUnitsAcrossItems(t *testing.T) {
+	const before = `{"apple":100,"pear":50}`
+	path := writeInput(t, t.TempDir(), "warehouse.json", before)
+	stdout := captureStdout(t)
+	if err := run(path, "total", nil); err != nil {
+		t.Fatal(err)
+	}
+	if got := stdout(); got != "150\n" {
+		t.Errorf("printed %q, want %q", got, "150\n")
+	}
+	after, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(after) != before {
+		t.Errorf("stock file changed to %q", after)
+	}
+}
+
+func TestTotalRejectsArguments(t *testing.T) {
+	path := writeInput(t, t.TempDir(), "warehouse.json", `{"apple":100}`)
+	stdout := captureStdout(t)
+	if err := run(path, "total", []string{"apple"}); err == nil {
+		t.Error("accepted an extra argument")
+	}
+	if got := stdout(); got != "" {
+		t.Errorf("printed %q despite the error", got)
+	}
+}
+
 func TestReceivePersistsShipment(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "warehouse.json")
