@@ -20,6 +20,42 @@ func writeInput(t *testing.T, dir, name, data string) string {
 	return path
 }
 
+func TestList(t *testing.T) {
+	for _, tc := range []struct {
+		name, input, want string
+	}{
+		{"sorted", `{"pear":2,"apple":0,"Plum":12}`, "Plum: 12\napple: 0\npear: 2\n"},
+		{"empty", `{}`, ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			path := writeInput(t, t.TempDir(), "stock.json", tc.input)
+			var out bytes.Buffer
+			if err := runWithOutput(path, "list", nil, &out); err != nil {
+				t.Fatal(err)
+			}
+			if got := out.String(); got != tc.want {
+				t.Errorf("output = %q, want %q", got, tc.want)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(after) != tc.input {
+				t.Errorf("stock file changed to %q", after)
+			}
+		})
+	}
+}
+
+func TestListRejectsExtraArguments(t *testing.T) {
+	path := writeInput(t, t.TempDir(), "stock.json", `{"pear":2}`)
+	var out bytes.Buffer
+	err := runWithOutput(path, "list", []string{"pear"}, &out)
+	if err == nil || err.Error() != "usage: list" || out.Len() != 0 {
+		t.Fatalf("expected only a usage error, got error %v and output %q", err, out.String())
+	}
+}
+
 func TestReceivePersistsShipment(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "warehouse.json")
