@@ -20,6 +20,51 @@ func writeInput(t *testing.T, dir, name, data string) string {
 	return path
 }
 
+func TestList(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		stock   string
+		args    []string
+		want    string
+		wantErr bool
+	}{
+		{"sorted", `{"plum":0,"pear, red":5,"apple":12,"fig":3}`, nil, "apple: 12\nfig: 3\npear, red: 5\nplum: 0\n", false},
+		{"empty", `{}`, nil, "", false},
+		{"extra argument", `{"apple":12}`, []string{"apple"}, "", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			path := writeInput(t, dir, "warehouse.json", tc.stock)
+			output, err := os.Create(filepath.Join(dir, "output"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer output.Close()
+			stdout := os.Stdout
+			os.Stdout = output
+			defer func() { os.Stdout = stdout }()
+
+			if err := run(path, "list", tc.args); (err != nil) != tc.wantErr {
+				t.Fatalf("error = %v, want error: %v", err, tc.wantErr)
+			}
+			got, err := os.ReadFile(output.Name())
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(got) != tc.want {
+				t.Errorf("list = %q, want %q", got, tc.want)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(after) != tc.stock {
+				t.Errorf("stock file changed to %q", after)
+			}
+		})
+	}
+}
+
 func TestReceivePersistsShipment(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "warehouse.json")
