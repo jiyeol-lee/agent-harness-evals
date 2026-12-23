@@ -1,6 +1,7 @@
 package stock
 
 import (
+	"errors"
 	"path/filepath"
 	"testing"
 )
@@ -24,6 +25,30 @@ func TestRemove(t *testing.T) {
 	}
 	if got := s.Count("apple"); got != 7 {
 		t.Fatalf("Count(apple) = %d, want 7", got)
+	}
+}
+
+func TestRemoveLastUnit(t *testing.T) {
+	s := New()
+	s.Add("apple", 10)
+
+	if err := s.Remove("apple", 10); err != nil {
+		t.Fatal(err)
+	}
+	if got := s.Count("apple"); got != 0 {
+		t.Fatalf("Count(apple) = %d, want 0", got)
+	}
+}
+
+func TestRemoveMoreThanOnHand(t *testing.T) {
+	s := New()
+	s.Add("apple", 10)
+
+	if err := s.Remove("apple", 11); !errors.Is(err, ErrInsufficientStock) {
+		t.Fatalf("Remove(apple, 11) = %v, want ErrInsufficientStock", err)
+	}
+	if got := s.Count("apple"); got != 10 {
+		t.Fatalf("Count(apple) = %d, want 10", got)
 	}
 }
 
