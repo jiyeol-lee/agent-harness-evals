@@ -1,7 +1,11 @@
 // Package stock tracks how many units of each item are on hand.
 package stock
 
-import "errors"
+import (
+	"errors"
+	"maps"
+	"slices"
+)
 
 // ErrUnknownItem is returned when an item has never been stocked.
 var ErrUnknownItem = errors.New("unknown item")
@@ -33,4 +37,9 @@ func (s *Stock) Remove(name string, qty int) error {
 // Count returns the units of name on hand, or 0 for an unknown item.
 func (s *Stock) Count(name string) int {
 	return s.qty[name]
+}
+
+// Names returns item names in byte order, including items with zero stock.
+func (s *Stock) Names() []string {
+	return slices.Sorted(maps.Keys(s.qty))
 }
