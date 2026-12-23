@@ -28,14 +28,6 @@ func TestRemove(t *testing.T) {
 	}
 }
 
-func TestRemoveUnknown(t *testing.T) {
-	s := New()
-
-	if err := s.Remove("pear", 1); err != ErrUnknownItem {
-		t.Fatalf("Remove(pear) = %v, want ErrUnknownItem", err)
-	}
-}
-
 func TestRemoveMoreThanOnHandLeavesCount(t *testing.T) {
 	s := New()
 	s.Add("apple", 100)
@@ -57,6 +49,14 @@ func TestRemoveLastUnit(t *testing.T) {
 	}
 	if got := s.Count("apple"); got != 0 {
 		t.Fatalf("Count(apple) = %d, want 0", got)
+	}
+}
+
+func TestRemoveUnknown(t *testing.T) {
+	s := New()
+
+	if err := s.Remove("pear", 1); err != ErrUnknownItem {
+		t.Fatalf("Remove(pear) = %v, want ErrUnknownItem", err)
 	}
 }
 
