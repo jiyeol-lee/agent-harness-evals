@@ -113,3 +113,47 @@ func TestReceiveRejectsNullStock(t *testing.T) {
 		t.Fatal("accepted null stock file")
 	}
 }
+
+func TestTotal(t *testing.T) {
+	const before = `{"apple":100,"pear":50}`
+	for _, tc := range []struct {
+		name    string
+		args    []string
+		want    string
+		wantErr bool
+	}{
+		{"all items", nil, "150\n", false},
+		{"extra argument", []string{"apple"}, "", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			path := writeInput(t, dir, "warehouse.json", before)
+			out, err := os.Create(filepath.Join(dir, "stdout"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer out.Close()
+			stdout := os.Stdout
+			os.Stdout = out
+			err = run(path, "total", tc.args)
+			os.Stdout = stdout
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("error = %v, want error: %v", err, tc.wantErr)
+			}
+			got, err := os.ReadFile(out.Name())
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(got) != tc.want {
+				t.Errorf("printed %q, want %q", got, tc.want)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(after) != before {
+				t.Errorf("stock file changed to %q", after)
+			}
+		})
+	}
+}
