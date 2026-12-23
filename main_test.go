@@ -20,6 +20,64 @@ func writeInput(t *testing.T, dir, name, data string) string {
 	return path
 }
 
+func TestListPrintsItemsSortedByName(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		stock string
+		want  string
+	}{
+		{"mixed", `{"plum":0,"pear":5,"apple":12,"Zucchini":3}`, "Zucchini: 3\napple: 12\npear: 5\nplum: 0\n"},
+		{"empty", `{}`, ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			s, err := stock.Load(writeInput(t, t.TempDir(), "warehouse.json", tc.stock))
+			if err != nil {
+				t.Fatal(err)
+			}
+			var output bytes.Buffer
+			if err := runList(s, nil, &output); err != nil {
+				t.Fatal(err)
+			}
+			if got := output.String(); got != tc.want {
+				t.Errorf("list = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestListLeavesStockFileUntouched(t *testing.T) {
+	const before = `{"pear":5,"apple":12}`
+	path := writeInput(t, t.TempDir(), "warehouse.json", before)
+	if err := run(path, "list", nil); err != nil {
+		t.Fatal(err)
+	}
+	after, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(after) != before {
+		t.Errorf("stock file changed to %q", after)
+	}
+}
+
+func TestListRejectsArguments(t *testing.T) {
+	path := writeInput(t, t.TempDir(), "warehouse.json", `{"apple":12}`)
+	if err := run(path, "list", []string{"apple"}); err == nil {
+		t.Fatal("accepted an extra argument")
+	}
+}
+
+func TestListReportsOutputFailure(t *testing.T) {
+	s := stock.New()
+	s.Add("apple", 12)
+	r, w := io.Pipe()
+	r.Close()
+	defer w.Close()
+	if err := runList(s, nil, w); !errors.Is(err, io.ErrClosedPipe) {
+		t.Fatalf("list error = %v, want closed pipe", err)
+	}
+}
+
 func TestReceivePersistsShipment(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "warehouse.json")
