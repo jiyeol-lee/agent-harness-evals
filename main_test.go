@@ -20,6 +20,60 @@ func writeInput(t *testing.T, dir, name, data string) string {
 	return path
 }
 
+func captureStdout(t *testing.T) (read func() string) {
+	t.Helper()
+	out, err := os.Create(filepath.Join(t.TempDir(), "stdout"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	original := os.Stdout
+	os.Stdout = out
+	t.Cleanup(func() {
+		os.Stdout = original
+		out.Close()
+	})
+	return func() string {
+		t.Helper()
+		data, err := os.ReadFile(out.Name())
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(data)
+	}
+}
+
+func TestTotal(t *testing.T) {
+	const before = `{"apple":100,"pear":50}`
+	for _, tc := range []struct {
+		name    string
+		args    []string
+		want    string
+		wantErr bool
+	}{
+		{"sums all items", nil, "150\n", false},
+		{"rejects arguments", []string{"apple"}, "", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			path := writeInput(t, t.TempDir(), "warehouse.json", before)
+			stdout := captureStdout(t)
+			err := run(path, "total", tc.args)
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("error = %v, want error: %v", err, tc.wantErr)
+			}
+			if got := stdout(); got != tc.want {
+				t.Errorf("printed %q, want %q", got, tc.want)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(after) != before {
+				t.Errorf("stock file changed to %q", after)
+			}
+		})
+	}
+}
+
 func TestReceivePersistsShipment(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "warehouse.json")
