@@ -16,6 +16,7 @@ const usage = `usage: tally [-f file] <command>
 commands:
   init               write a fresh stock file with 100 apples and 50 pears
   count NAME         print how many NAME are in stock
+  total              print how many units are in stock across all items
   add NAME QTY       put QTY units of NAME into stock
   order NAME QTY     sell QTY units of NAME
   discard NAME QTY   write off QTY spoiled units of NAME
@@ -63,6 +64,13 @@ func run(file, cmd string, args []string) error {
 			return errors.New("usage: count NAME")
 		}
 		fmt.Println(s.Count(args[0]))
+		return nil
+
+	case "total":
+		if len(args) != 0 {
+			return errors.New("usage: total")
+		}
+		fmt.Println(s.Total())
 		return nil
 
 	case "add":
