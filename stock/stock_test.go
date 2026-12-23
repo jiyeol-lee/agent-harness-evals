@@ -27,6 +27,30 @@ func TestRemove(t *testing.T) {
 	}
 }
 
+func TestRemoveLastUnit(t *testing.T) {
+	s := New()
+	s.Add("apple", 1)
+
+	if err := s.Remove("apple", 1); err != nil {
+		t.Fatal(err)
+	}
+	if got := s.Count("apple"); got != 0 {
+		t.Fatalf("Count(apple) = %d, want 0", got)
+	}
+}
+
+func TestRemoveMoreThanOnHand(t *testing.T) {
+	s := New()
+	s.Add("apple", 100)
+
+	if err := s.Remove("apple", 101); err == nil {
+		t.Error("removed 101 of 100 apples")
+	}
+	if got := s.Count("apple"); got != 100 {
+		t.Errorf("Count(apple) = %d, want 100", got)
+	}
+}
+
 func TestRemoveUnknown(t *testing.T) {
 	s := New()
 

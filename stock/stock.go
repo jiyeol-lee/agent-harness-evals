@@ -1,7 +1,10 @@
 // Package stock tracks how many units of each item are on hand.
 package stock
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 // ErrUnknownItem is returned when an item has never been stocked.
 var ErrUnknownItem = errors.New("unknown item")
@@ -23,8 +26,12 @@ func (s *Stock) Add(name string, qty int) {
 
 // Remove takes qty units of name out of stock.
 func (s *Stock) Remove(name string, qty int) error {
-	if _, ok := s.qty[name]; !ok {
+	onHand, ok := s.qty[name]
+	if !ok {
 		return ErrUnknownItem
+	}
+	if qty > onHand {
+		return fmt.Errorf("insufficient stock: requested %d, have %d", qty, onHand)
 	}
 	s.qty[name] -= qty
 	return nil
