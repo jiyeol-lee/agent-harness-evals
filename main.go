@@ -5,6 +5,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"strconv"
 
@@ -16,6 +17,7 @@ const usage = `usage: tally [-f file] <command>
 commands:
   init               write a fresh stock file with 100 apples and 50 pears
   count NAME         print how many NAME are in stock
+  total              print the units in stock across all items
   add NAME QTY       put QTY units of NAME into stock
   order NAME QTY     sell QTY units of NAME
   discard NAME QTY   write off QTY spoiled units of NAME
@@ -65,6 +67,9 @@ func run(file, cmd string, args []string) error {
 		fmt.Println(s.Count(args[0]))
 		return nil
 
+	case "total":
+		return runTotal(s, args, os.Stdout)
+
 	case "add":
 		name, qty, err := nameAndQty(cmd, args)
 		if err != nil {
@@ -97,6 +102,14 @@ func run(file, cmd string, args []string) error {
 		return fmt.Errorf("unknown command %q", cmd)
 	}
 	return s.Save(file)
+}
+
+func runTotal(s *stock.Stock, args []string, out io.Writer) error {
+	if len(args) != 0 {
+		return errors.New("usage: total")
+	}
+	_, err := fmt.Fprintln(out, s.Total())
+	return err
 }
 
 func nameAndQty(cmd string, args []string) (string, int, error) {
