@@ -105,6 +105,26 @@ func TestReceiveReportsOutputFailureAfterSaving(t *testing.T) {
 	}
 }
 
+func TestExcessRemovalLeavesFileUntouched(t *testing.T) {
+	for _, cmd := range []string{"order", "discard"} {
+		t.Run(cmd, func(t *testing.T) {
+			const before = `{"apple":100,"pear":50}`
+			path := writeInput(t, t.TempDir(), "warehouse.json", before)
+			err := run(path, cmd, []string{"apple", "101"})
+			if !errors.Is(err, stock.ErrInsufficientStock) {
+				t.Errorf("got %v, want ErrInsufficientStock", err)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(after) != before {
+				t.Errorf("stock file changed to %q", after)
+			}
+		})
+	}
+}
+
 func TestReceiveRejectsNullStock(t *testing.T) {
 	dir := t.TempDir()
 	path := writeInput(t, dir, "warehouse.json", "null")
