@@ -34,3 +34,12 @@ func (s *Stock) Remove(name string, qty int) error {
 func (s *Stock) Count(name string) int {
 	return s.qty[name]
 }
+
+// Total returns the number of units on hand across all items.
+func (s *Stock) Total() int {
+	total := 0
+	for _, qty := range s.qty {
+		total += qty
+	}
+	return total
+}
