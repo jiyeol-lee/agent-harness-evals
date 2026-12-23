@@ -20,6 +20,41 @@ func writeInput(t *testing.T, dir, name, data string) string {
 	return path
 }
 
+func TestOrderAndDiscardStopAtZero(t *testing.T) {
+	const fresh = "{\n  \"apple\": 100,\n  \"pear\": 50\n}\n"
+	for _, cmd := range []string{"order", "discard"} {
+		t.Run(cmd, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "stock.json")
+			if err := run(path, "init", nil); err != nil {
+				t.Fatal(err)
+			}
+
+			err := run(path, cmd, []string{"apple", "101"})
+			if !errors.Is(err, stock.ErrInsufficientStock) {
+				t.Fatalf("%s apple 101 = %v, want ErrInsufficientStock", cmd, err)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(after) != fresh {
+				t.Fatalf("stock file changed to %q", after)
+			}
+
+			if err := run(path, cmd, []string{"apple", "100"}); err != nil {
+				t.Fatalf("%s apple 100: %v", cmd, err)
+			}
+			s, err := stock.Load(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := s.Count("apple"); got != 0 {
+				t.Fatalf("Count(apple) = %d, want 0", got)
+			}
+		})
+	}
+}
+
 func TestReceivePersistsShipment(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "warehouse.json")
