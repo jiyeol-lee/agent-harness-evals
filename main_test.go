@@ -20,6 +20,26 @@ func writeInput(t *testing.T, dir, name, data string) string {
 	return path
 }
 
+func TestOversizedRemovalLeavesFileUntouched(t *testing.T) {
+	const before = `{"apple":100,"pear":50}`
+	for _, cmd := range []string{"order", "discard"} {
+		t.Run(cmd, func(t *testing.T) {
+			path := writeInput(t, t.TempDir(), "stock.json", before)
+			err := run(path, cmd, []string{"apple", "101"})
+			if !errors.Is(err, stock.ErrInsufficientStock) {
+				t.Errorf("error = %v, want insufficient stock", err)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(after) != before {
+				t.Errorf("stock file changed to %q", after)
+			}
+		})
+	}
+}
+
 func TestReceivePersistsShipment(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "warehouse.json")
