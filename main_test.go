@@ -113,3 +113,37 @@ func TestReceiveRejectsNullStock(t *testing.T) {
 		t.Fatal("accepted null stock file")
 	}
 }
+
+func TestOversizedRemovalLeavesStockFileUntouched(t *testing.T) {
+	const before = `{"apple":100}`
+	for _, cmd := range []string{"order", "discard"} {
+		t.Run(cmd, func(t *testing.T) {
+			path := writeInput(t, t.TempDir(), "warehouse.json", before)
+			err := run(path, cmd, []string{"apple", "101"})
+			if !errors.Is(err, stock.ErrInsufficientStock) {
+				t.Fatalf("%s apple 101 = %v, want ErrInsufficientStock", cmd, err)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(after) != before {
+				t.Errorf("stock file changed to %q", after)
+			}
+		})
+	}
+}
+
+func TestOrderSellsLastUnit(t *testing.T) {
+	path := writeInput(t, t.TempDir(), "warehouse.json", `{"apple":1}`)
+	if err := run(path, "order", []string{"apple", "1"}); err != nil {
+		t.Fatal(err)
+	}
+	s, err := stock.Load(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := s.Count("apple"); got != 0 {
+		t.Fatalf("Count(apple) = %d, want 0", got)
+	}
+}
