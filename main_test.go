@@ -113,3 +113,22 @@ func TestReceiveRejectsNullStock(t *testing.T) {
 		t.Fatal("accepted null stock file")
 	}
 }
+
+func TestRemovalLargerThanStockLeavesFileUntouched(t *testing.T) {
+	const before = `{"apple":100}`
+	for _, cmd := range []string{"order", "discard"} {
+		t.Run(cmd, func(t *testing.T) {
+			path := writeInput(t, t.TempDir(), "warehouse.json", before)
+			if err := run(path, cmd, []string{"apple", "101"}); err == nil {
+				t.Error("removed 101 of 100 apples")
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(after) != before {
+				t.Errorf("stock file changed to %q", after)
+			}
+		})
+	}
+}
