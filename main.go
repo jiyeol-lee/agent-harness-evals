@@ -17,8 +17,8 @@ commands:
   init               write a fresh stock file with 100 apples and 50 pears
   count NAME         print how many NAME are in stock
   add NAME QTY       put QTY units of NAME into stock
-  order NAME QTY     sell QTY units of NAME
-  discard NAME QTY   write off QTY spoiled units of NAME
+  order NAME QTY     sell QTY units of NAME; fails if fewer are in stock
+  discard NAME QTY   write off QTY spoiled units of NAME; fails if fewer are in stock
   receive FILE       add a shipment from name,qty CSV and print a receipt
   audit FILE         compare name,qty CSV to stock without changing it
 
