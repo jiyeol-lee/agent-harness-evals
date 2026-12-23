@@ -73,6 +73,25 @@ func TestSheetLeavesStockFileUntouched(t *testing.T) {
 	}
 }
 
+func TestOversellLeavesStockFileUntouched(t *testing.T) {
+	const before = `{"apple":100}`
+	for _, cmd := range []string{"order", "discard"} {
+		t.Run(cmd, func(t *testing.T) {
+			path := writeInput(t, t.TempDir(), "warehouse.json", before)
+			if err := run(path, cmd, []string{"apple", "101"}); !errors.Is(err, stock.ErrInsufficientStock) {
+				t.Errorf("error = %v, want ErrInsufficientStock", err)
+			}
+			after, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(after) != before {
+				t.Errorf("stock file changed to %q", after)
+			}
+		})
+	}
+}
+
 func TestReceiveNoReceiptOnSaveFailure(t *testing.T) {
 	dir := t.TempDir()
 	input := writeInput(t, dir, "items.csv", "name,qty\napple,3\n")
