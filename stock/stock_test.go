@@ -2,8 +2,31 @@ package stock
 
 import (
 	"path/filepath"
+	"slices"
 	"testing"
 )
+
+func TestNamesSortedInByteOrder(t *testing.T) {
+	s := New()
+	s.Add("pear", 5)
+	s.Add("apple", 10)
+	s.Add("Plum", 1)
+	s.Add("fig", 2)
+	if err := s.Remove("fig", 2); err != nil {
+		t.Fatal(err)
+	}
+
+	want := []string{"Plum", "apple", "fig", "pear"}
+	if got := s.Names(); !slices.Equal(got, want) {
+		t.Fatalf("Names() = %q, want %q", got, want)
+	}
+}
+
+func TestNamesOfEmptyStock(t *testing.T) {
+	if got := New().Names(); len(got) != 0 {
+		t.Fatalf("Names() = %q, want none", got)
+	}
+}
 
 func TestAddAccumulates(t *testing.T) {
 	s := New()
