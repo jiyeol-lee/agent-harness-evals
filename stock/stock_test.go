@@ -2,8 +2,30 @@ package stock
 
 import (
 	"path/filepath"
+	"slices"
 	"testing"
 )
+
+func TestNamesSortedIncludingEmptied(t *testing.T) {
+	s := New()
+	s.Add("pear", 2)
+	s.Add("apple", 1)
+	s.Add("Plum", 3)
+	if err := s.Remove("apple", 1); err != nil {
+		t.Fatal(err)
+	}
+
+	want := []string{"Plum", "apple", "pear"}
+	if got := s.Names(); !slices.Equal(got, want) {
+		t.Fatalf("Names = %q, want %q", got, want)
+	}
+}
+
+func TestNamesEmpty(t *testing.T) {
+	if got := New().Names(); len(got) != 0 {
+		t.Fatalf("Names = %q, want none", got)
+	}
+}
 
 func TestAddAccumulates(t *testing.T) {
 	s := New()

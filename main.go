@@ -2,9 +2,11 @@
 package main
 
 import (
+	"encoding/csv"
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"strconv"
 
@@ -16,6 +18,7 @@ const usage = `usage: tally [-f file] <command>
 commands:
   init               write a fresh stock file with 100 apples and 50 pears
   count NAME         print how many NAME are in stock
+  list               print every item as name,count CSV, sorted by name
   add NAME QTY       put QTY units of NAME into stock
   order NAME QTY     sell QTY units of NAME
   discard NAME QTY   write off QTY spoiled units of NAME
@@ -65,6 +68,9 @@ func run(file, cmd string, args []string) error {
 		fmt.Println(s.Count(args[0]))
 		return nil
 
+	case "list":
+		return runList(s, args, os.Stdout)
+
 	case "add":
 		name, qty, err := nameAndQty(cmd, args)
 		if err != nil {
@@ -97,6 +103,17 @@ func run(file, cmd string, args []string) error {
 		return fmt.Errorf("unknown command %q", cmd)
 	}
 	return s.Save(file)
+}
+
+func runList(s *stock.Stock, args []string, out io.Writer) error {
+	if len(args) != 0 {
+		return errors.New("usage: list")
+	}
+	var records [][]string
+	for _, name := range s.Names() {
+		records = append(records, []string{name, strconv.Itoa(s.Count(name))})
+	}
+	return csv.NewWriter(out).WriteAll(records)
 }
 
 func nameAndQty(cmd string, args []string) (string, int, error) {
