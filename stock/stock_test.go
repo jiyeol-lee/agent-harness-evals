@@ -35,6 +35,26 @@ func TestRemoveUnknown(t *testing.T) {
 	}
 }
 
+func TestTotal(t *testing.T) {
+	s := New()
+	if got := s.Total(); got != 0 {
+		t.Errorf("Total() of empty stock = %d, want 0", got)
+	}
+
+	s.Add("apple", 100)
+	s.Add("pear", 50)
+	if got := s.Total(); got != 150 {
+		t.Errorf("Total() after adding = %d, want 150", got)
+	}
+
+	if err := s.Remove("apple", 30); err != nil {
+		t.Fatal(err)
+	}
+	if got := s.Total(); got != 120 {
+		t.Errorf("Total() after removing = %d, want 120", got)
+	}
+}
+
 func TestSaveAndLoad(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "stock.json")
 	s := New()
